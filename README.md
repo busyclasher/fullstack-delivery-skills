@@ -6,6 +6,7 @@ A small collection of agent skills for taking a web feature from a request to a 
 | --- | --- | --- |
 | [specify-web-feature](skills/specify-web-feature/SKILL.md) | A feature request leaves product behavior or delivery scope open | A repo-aware spec with acceptance criteria and implementation slices |
 | [implement-feature-slice](skills/implement-feature-slice/SKILL.md) | A feature or one of its slices is ready to build | A working change through the normal app entry point, with verification evidence |
+| [test-web-flow](skills/test-web-flow/SKILL.md) | You need to verify a user journey in a browser | Results for each acceptance criterion, with evidence and reproduction steps for failures |
 | [verify-vercel-preview](skills/verify-vercel-preview/SKILL.md) | You need to verify a change on a Vercel preview | A confirmed preview URL, or a clear account of what prevented verification |
 
 ## Try the skills locally
@@ -26,7 +27,8 @@ npx skills add busyclasher/fullstack-agent-skills --skill specify-web-feature --
 
 1. “Use `$specify-web-feature` to plan profile editing in this app. Users should be able to change their display name.”
 2. “Use `$implement-feature-slice` to build the display-name edit from that plan.”
-3. “Use `$verify-vercel-preview` to deploy a preview and check the profile page. Use existing test access if available.”
+3. “Use `$test-web-flow` on localhost to check that a display-name change survives a reload and that a blank name is rejected without overwriting the saved name.”
+4. “Use `$verify-vercel-preview` to deploy a preview and repeat the profile checks. Use existing test access if available.”
 
 ## Add a skill
 
