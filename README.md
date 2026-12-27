@@ -1,4 +1,4 @@
-# Fullstack Agent Skills
+# Fullstack Delivery Skills
 
 A small collection of agent skills for taking a web feature from a request to a verified change and, when needed, a Vercel preview. Each skill can run on its own and uses the target project's conventions and commands.
 
@@ -20,7 +20,7 @@ npx skills add "$HOME/fullstack-agent-skills" --agent codex --yes
 Once the repository is on GitHub, pass the repository and `--skill` to install an individual skill. Use the actual repository name if it differs from the one below.
 
 ```sh
-npx skills add busyclasher/fullstack-agent-skills --skill specify-web-feature --agent codex --yes
+npx skills add busyclasher/fullstack-delivery-skills --skill specify-web-feature --agent codex --yes
 ```
 
 ## Example workflow
