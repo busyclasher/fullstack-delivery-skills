@@ -5,6 +5,8 @@ description: Turn a web feature request into an implementation-ready spec by map
 
 # Specify a web feature
 
+When the user asks for subagents and `delivery_code_reader` is available, delegate a focused repository question, such as where the existing flow enforces edit permissions. Give it the requested behavior and a starting route or file when known. Use its evidence to write the spec and resolve any consequential decisions in the main thread. Otherwise, inspect the flow directly.
+
 1. Read the project's instructions and trace the closest existing workflow from the user entry point. Inspect affected routes, shared components, and contracts where relevant. Use what you find to ground the spec and retain the app's conventions.
 2. Describe who needs the feature, the task they are trying to complete, and the visible outcome. Identify what the request leaves open. Ask only about decisions that materially change the outcome, such as who can edit a shared resource. Carry reversible details forward as named assumptions.
 3. Specify the user journey and relevant states such as empty results, denied access, failed saves, or retry. Describe API, data, or compatibility changes only where the feature crosses those boundaries. Distinguish observed behavior from proposed behavior.
