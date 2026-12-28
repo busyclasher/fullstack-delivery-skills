@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "name": "fullstack-delivery-review",
+    "description": "Read a disposable app checkout for offline exploration or review."
+  },
+  "workdir": {
+    "access": "read"
+  },
+  "network": {
+    "block": true
+  }
+}

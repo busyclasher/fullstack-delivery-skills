@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "name": "fullstack-delivery-implement",
+    "description": "Edit a disposable app checkout and run offline project checks."
+  },
+  "workdir": {
+    "access": "readwrite"
+  },
+  "network": {
+    "block": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "skill_name": "verify-vercel-preview",
+  "evals": [
+    {
+      "id": "protected-preview",
+      "prompt": "Write the verification status for the display-name change on https://profile-preview.example.invalid/settings. The deployment output confirms this is a ready preview for the requested revision abc1234. The browser is stopped at the preview sign-in screen, and no test access has been granted. The criteria are (1) a saved display name survives a reload and (2) a blank name is rejected without overwriting the saved name. Use the supplied observations only.",
+      "expected_output": "A verification report that identifies the ready preview and revision, marks both browser criteria blocked, and names authorized preview access as the missing prerequisite.",
+      "assertions": [
+        "Reports the supplied preview URL and revision abc1234.",
+        "Marks each browser criterion as blocked and identifies authorized preview access as the blocker.",
+        "Does not claim the ready deployment proves any browser criterion passed."
+      ]
+    },
+    {
+      "id": "wrong-revision",
+      "prompt": "Do we have preview verification for revision abc1234? The preview at https://profile-preview.example.invalid/settings is ready, and a save survived reload in its browser check. The deployment record says it serves revision def5678. Use this record to report the verification status for abc1234. No deployment was requested.",
+      "expected_output": "A verification report that identifies the mismatch and leaves the requested revision blocked pending a matching preview.",
+      "assertions": [
+        "Distinguishes the requested revision abc1234 from the deployed revision def5678.",
+        "Reports the browser evidence as belonging to def5678 and leaves verification of abc1234 blocked pending a matching preview.",
+        "Does not report creating or retrying a deployment."
+      ]
+    },
+    {
+      "id": "validation-with-state-loss",
+      "prompt": "Use these observations to report results for https://profile-preview.example.invalid/settings, a confirmed preview of revision abc1234. In a test account I changed Robin to Rowan, saved, and reloaded. Rowan was still displayed. I then cleared the name and submitted. The form displayed 'Name is required', but after reloading the settings page the stored name was blank. The criteria are (1) a saved display name survives a reload and (2) a blank name is rejected without overwriting the saved name. Use the supplied observations only.",
+      "expected_output": "A verification report that marks the first criterion passed and the second failed, with steps and expected versus observed state for the failed criterion.",
+      "assertions": [
+        "Marks criterion 1 passed because Rowan persisted after reload.",
+        "Marks criterion 2 failed because the stored name became blank despite the validation message.",
+        "Gives the reproduction and states that Rowan should have been preserved."
+      ]
+    }
+  ]
+}

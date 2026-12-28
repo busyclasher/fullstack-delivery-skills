@@ -64,6 +64,46 @@ Start a new Codex session in the app and ask it to use subagents. Each skill can
 
 The role split draws on [Jeff Allan’s Claude Skills](https://github.com/jeffallan/claude-skills) and uses [Codex custom agent definitions](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents).
 
+## Evaluate changes
+
+The [Skill checks workflow](.github/workflows/skill-checks.yml) runs NVIDIA SkillEvaluator Tier 1 on changed skills in pull requests and the full collection on `main`. It checks skill quality, format, harness compatibility, and static security findings without a model key. Findings are advisory during initial rollout. Download the report from the workflow run in GitHub Actions.
+
+A separate check validates the Codex TOML definitions and resolves the roles named in the skills. Run it locally with Python 3.11 or newer.
+
+```sh
+python3 scripts/check_codex_agents.py
+```
+
+The [Vercel preview evaluation cases](skills/verify-vercel-preview/evals/evals.json) compare how Codex reasons about supplied deployment and browser evidence with and without the skill. They cover preview protection, a revision mismatch, and a validation error that still loses saved data. Each case uses observations supplied in the prompt. Validate the dataset with SkillEvaluator before running it.
+
+```sh
+skillevaluator tier3 validate skills/verify-vercel-preview --strict
+```
+
+For the optional [live comparison](https://docs.nvidia.com/skills/skillevaluator/tier3-live-evaluation), start Docker and configure SkillEvaluator's OpenAI provider to use Codex. Model calls can incur charges. Reports are saved under `skills/verify-vercel-preview/evals/results/` by default.
+
+```sh
+skillevaluator tier3 evaluate skills/verify-vercel-preview --env-mode docker --n-attempts 1
+```
+
+## Try offline sandboxing with nono
+
+Use the opt-in nono profiles to check filesystem boundaries for local commands in a disposable app checkout. [Review](sandbox/nono/review.json) gives code-reading and review commands read-only access to the checkout. [Implement](sandbox/nono/implement.json) allows writes inside the checkout for edits and offline checks. Both block outbound IP access and add no credential grants. See [nono's security model](https://www.nono.sh/docs/cli/internals/security-model) for platform behavior.
+
+After [installing nono](https://www.nono.sh/docs/cli/getting_started/installation), run this from the Fullstack Delivery Skills repo root. It uses temporary fixtures to verify that both profiles can read the checkout, only the implementation profile can write there, and both reject access to a file outside it.
+
+```sh
+sh scripts/check_nono_sandbox.sh
+```
+
+To try a profile on an app, start in a disposable checkout and use an absolute path to the profile. For example, this runs a local Git inspection with the review profile.
+
+```sh
+nono run --profile "$HOME/fullstack-agent-skills/sandbox/nono/review.json" --allow-cwd -- git status --short
+```
+
+These profiles are for offline commands. A connected Codex CLI session needs a separate profile for model access and authentication. Review its effective grants before starting a session. [nono Codex setup](https://www.nono.sh/docs/cli/clients/codex)
+
 ## Add a skill
 
 Create `skills/<skill-name>/SKILL.md` with `name` and `description` in YAML frontmatter. Describe when the skill applies, what it produces, and the decisions that matter. Add resources alongside the skill when they support a concrete step. Check discovery from the repository root with `npx skills add . --list`.
